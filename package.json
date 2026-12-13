@@ -1,0 +1,33 @@
+{
+  "name": "ai-detective",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Chrome extension that fact-checks AI chat answers (hallucination detector) — built with DDD",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "e2e": "npm run build && python3 tests/e2e/run_e2e.py",
+    "package": "npm run build && node scripts/package.mjs",
+    "check": "npm run typecheck && npm run lint && npm run test"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/chrome": "^0.3.10",
+    "@vitest/coverage-v8": "^5.1.2",
+    "archiver": "^8.0.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "jsdom": "^31.2.0",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "AI Детектив — перевірка галюцинацій",
+  "version": "0.0.0",
+  "description": "Перевіряє факти у відповідях ChatGPT, Claude і Gemini: перепитує модель, звіряє з Вікіпедією та підсвічує вигадки.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "action": {
+    "default_title": "AI Детектив — налаштування",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

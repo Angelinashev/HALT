@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>AI Детектив — налаштування</title>
+<style>
+  body { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 640px; margin: 32px auto; padding: 0 16px; color: #18181b; }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  .sub { color: #52525b; margin-top: 0; }
+  label { display: block; font-weight: 600; margin: 18px 0 6px; }
+  input, select { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid #d4d4d8; border-radius: 8px; }
+  .row { display: flex; gap: 8px; } .row input { flex: 1; }
+  button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid #d4d4d8; background: #fff; cursor: pointer; }
+  button.primary { background: #18181b; color: #fff; border-color: #18181b; }
+  .hint { font-size: 13px; color: #52525b; margin-top: 4px; }
+  .chk { display: flex; gap: 8px; align-items: center; font-weight: 400; } .chk input { width: auto; }
+  #status { margin-top: 14px; min-height: 1.5em; }
+  .ok { color: #15803d; } .bad { color: #b91c1c; }
+  h2 { font-size: 17px; margin-top: 32px; }
+  .hist { border-top: 1px solid #e4e4e7; padding: 8px 0; font-size: 14px; }
+  .hist-meta { color: #52525b; font-size: 12px; }
+  .box { background: #f4f4f5; border-radius: 10px; padding: 10px 14px; font-size: 14px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<h1>🕵️ AI Детектив</h1>
+<p class="sub">Перевірка галюцинацій у відповідях ChatGPT, Claude і Gemini. Безкоштовно з Groq, Gemini або Ollama.</p>
+
+<label for="provider">Звідки брати модель-перевіряльника</label>
+<select id="provider">
+  <option value="groq">Groq — безкоштовно, дуже швидко (потрібен ключ)</option>
+  <option value="gemini">Google Gemini — безкоштовний тариф (потрібен ключ)</option>
+  <option value="ollama">Ollama — модель на вашому ПК, повністю приватно</option>
+  <option value="custom">Інший OpenAI-сумісний сервер (OpenRouter тощо)</option>
+</select>
+<div class="box" id="howto"></div>
+
+<div id="keyWrap">
+  <label for="apiKey">Ключ API</label>
+  <input id="apiKey" type="password" placeholder="вставте ключ" autocomplete="off">
+  <div class="hint">Ключ зберігається лише у вашому браузері.</div>
+</div>
+
+<div id="urlWrap">
+  <label for="baseUrl">Адреса сервера</label>
+  <input id="baseUrl" placeholder="https://openrouter.ai/api/v1">
+</div>
+
+<label for="model">Модель</label>
+<div class="row">
+  <input id="model" list="models" placeholder="оберіть зі списку або впишіть назву">
+  <button id="load">Завантажити список</button>
+</div>
+<datalist id="models"></datalist>
+<div class="hint">Для перевірки фактів краще брати більшу модель (70B і більше або «flash»/«pro»).</div>
+
+<label for="samples">Скільки разів перепитувати модель</label>
+<select id="samples">
+  <option value="2">2 — швидше</option>
+  <option value="3" selected>3 — оптимально</option>
+  <option value="5">5 — точніше, але повільніше</option>
+</select>
+
+<label class="chk"><input id="useWiki" type="checkbox" checked> Звіряти з Вікіпедією</label>
+
+<p style="margin-top:22px"><button class="primary" id="save">Зберегти</button> <button id="test">Перевірити з'єднання</button></p>
+<div id="status"></div>
+
+<h2>Останні перевірки</h2>
+<div id="history"></div>
+
+<script src="options.js"></script>
+</body>
+</html>
