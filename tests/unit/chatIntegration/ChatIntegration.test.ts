@@ -95,7 +95,7 @@ describe("ReportView", () => {
     new ReportView(out, new Highlighter(document.getElementById("p")!)).showReport(report);
     expect(out.querySelector(".sum")!.textContent).toContain("1");
     expect(out.innerHTML).not.toContain("<script>");
-    expect(document.querySelectorAll("mark.aid-mark")).toHaveLength(1);
+    expect(document.querySelectorAll("mark.halt-mark")).toHaveLength(1);
   });
 
   it("порожній звіт і помилка мають зрозумілі повідомлення", () => {

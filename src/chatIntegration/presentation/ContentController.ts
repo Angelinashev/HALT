@@ -2,7 +2,7 @@ import { ChatTurn } from "../domain/ChatTurn";
 import type { ChatSiteAdapter } from "../infrastructure/ChatSiteAdapters";
 import { requestCheck } from "./CheckClient";
 import { Highlighter } from "./Highlighter";
-import { createShadowHost, esc, ReportView } from "./ReportView";
+import { createShadowHost, ReportView } from "./ReportView";
 
 const MIN_SELECTION = 40;
 
@@ -36,7 +36,7 @@ export class ContentController {
 
   scan(): void {
     for (const answer of this.site.findAnswerElements(this.doc)) {
-      if (answer.nextElementSibling?.classList.contains("aid-host")) continue;
+      if (answer.nextElementSibling?.classList.contains("halt-host")) continue;
       const { host, root } = createShadowHost(this.doc);
       root.innerHTML += `<button class="btn">🔍 Перевірити на галюцинації</button><div class="out"></div>`;
       const button = root.querySelector<HTMLButtonElement>(".btn")!;
@@ -60,7 +60,7 @@ export class ContentController {
 
   // ───────── перевірка виділеного тексту ─────────
   private onMouseUp(event: MouseEvent): void {
-    if (event.composedPath().some((n) => (n as Element).classList?.contains("aid-host"))) return;
+    if (event.composedPath().some((n) => (n as Element).classList?.contains("halt-host"))) return;
     setTimeout(() => this.showSelectionButton(), 10);
   }
 
@@ -97,7 +97,7 @@ export class ContentController {
     const { host, root } = createShadowHost(this.doc);
     host.style.cssText =
       "position:fixed;z-index:2147483647;right:16px;bottom:16px;width:min(420px,calc(100vw - 32px));max-height:70vh;overflow:auto;";
-    root.innerHTML += `<div class="card panel" style="margin:0"><div class="head">🕵️ ${esc("AI Детектив")} <button class="x" title="Закрити">×</button></div><div class="out"></div></div>`;
+    root.innerHTML += `<div class="card panel" style="margin:0"><div class="head">🛑 HALT <button class="x" title="Закрити">×</button></div><div class="out"></div></div>`;
     root.querySelector<HTMLButtonElement>(".x")!.onclick = () => {
       host.remove();
       this.panel = null;

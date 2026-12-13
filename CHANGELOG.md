@@ -6,6 +6,10 @@
 ### Заплановано
 - Контекст `AuthorshipDetection`: режим «Хто написав?» (детектор AI-тексту на xlm-roberta).
 
+## [0.2.1] — 2026-12-13
+### Змінено
+- Нова назва проєкту: **HALT** (HALlucination Tracker), новий значок.
+
 ## [0.2.0] — 2026-12-13
 ### Змінено
 - Повна перебудова на TypeScript за DDD: контексти `FactChecking`, `Settings`, `ChatIntegration`; гексагональна архітектура; CQRS-lite.

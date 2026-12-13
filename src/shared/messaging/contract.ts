@@ -4,7 +4,7 @@ import type { FactCheckReport } from "../../factChecking/application/queries/Fac
  * Опублікована мова (Published Language) між сторінкою (content script) і фоновим сервісом.
  * Сторінка не знає про агрегати — лише про ці повідомлення та DTO звіту.
  */
-export const CHECK_PORT = "ai-detective/check";
+export const CHECK_PORT = "halt/check";
 
 export interface CheckRequestMessage {
   question: string;

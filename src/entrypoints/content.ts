@@ -3,11 +3,11 @@ import { ContentController } from "../chatIntegration/presentation/ContentContro
 
 declare global {
   interface Window {
-    __aiDetective?: boolean;
+    __halt?: boolean;
   }
 }
 
-if (!window.__aiDetective) {
-  window.__aiDetective = true;
+if (!window.__halt) {
+  window.__halt = true;
   new ContentController(document, resolveChatSite(location.hostname)).start();
 }

@@ -6,8 +6,8 @@ export const VERDICT_COLOR: Record<VerdictKind, string> = {
   uncertain: "#fde68a",
 };
 
-const MARK_CLASS = "aid-mark";
-const UI_HOST_CLASS = "aid-host";
+const MARK_CLASS = "halt-mark";
+const UI_HOST_CLASS = "halt-host";
 
 /** Підсвічує цитати тверджень прямо в тексті відповіді. */
 export class Highlighter {

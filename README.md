@@ -1,12 +1,12 @@
-# 🕵️ AI Детектив
+# 🛑 HALT — Hallucination Tracker
 
-[![CI](https://github.com/OWNER/ai-detective/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/ai-detective/actions/workflows/ci.yml)
+[![CI](https://github.com/OWNER/halt/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/halt/actions/workflows/ci.yml)
 ![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6)
 ![Architecture](https://img.shields.io/badge/architecture-DDD%20%2B%20Hexagonal-8B5CF6)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**Розширення для браузера, яке ловить галюцинації AI прямо в чаті.** Під кожною відповіддю ChatGPT, Claude чи Gemini з'являється кнопка «🔍 Перевірити»: розширення виділяє факти, **перепитує модель** про кожен із них, звіряє з **Вікіпедією** і підсвічує результат у тексті.
+**HALT** (HALlucination Tracker) — розширення для браузера, яке **зупиняє галюцинації AI прямо в чаті**. Під кожною відповіддю ChatGPT, Claude чи Gemini з'являється кнопка «🔍 Перевірити»: розширення виділяє факти, **перепитує модель** про кожен із них, звіряє з **Вікіпедією** і підсвічує результат у тексті.
 
 🟢 підтверджено · 🟡 модель вгадує · 🔴 схоже на помилку
 
@@ -29,7 +29,7 @@
 | Інший | Будь-який OpenAI-сумісний сервер (OpenRouter тощо) |
 
 ## Встановлення
-**З готового архіву:** завантажте `ai-detective-vX.Y.Z.zip` з [Releases](../../releases), розпакуйте, відкрийте `chrome://extensions`, увімкніть «Режим розробника» → «Завантажити розпаковане» → папка `ai-detective`.
+**З готового архіву:** завантажте `halt-vX.Y.Z.zip` з [Releases](../../releases), розпакуйте, відкрийте `chrome://extensions`, увімкніть «Режим розробника» → «Завантажити розпаковане» → папка `halt`.
 
 **Зі сирців:**
 ```bash

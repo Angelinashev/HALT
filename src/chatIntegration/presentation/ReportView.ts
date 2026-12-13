@@ -42,7 +42,7 @@ export const esc = (s: unknown): string =>
 /** Створює ізольований (Shadow DOM) контейнер, щоб стилі сайту й розширення не змішувались. */
 export function createShadowHost(doc: Document): { host: HTMLElement; root: ShadowRoot } {
   const host = doc.createElement("div");
-  host.className = "aid-host";
+  host.className = "halt-host";
   const root = host.attachShadow({ mode: "open" });
   root.innerHTML = `<style>${CSS}</style>`;
   return { host, root };

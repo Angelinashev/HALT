@@ -57,12 +57,12 @@ async def main():
             # UC-2: перевірка відповіді в чаті
             pg = await ctx.new_page()
             await pg.goto("http://127.0.0.1:8765/chat.html")
-            btn = pg.locator(".aid-host >> text=Перевірити на галюцинації")
+            btn = pg.locator(".halt-host >> text=Перевірити на галюцинації")
             await btn.wait_for(timeout=5000)
             await btn.click()
-            await pg.locator(".aid-host >> .sum").wait_for(timeout=15000)
-            check(await pg.locator("mark.aid-mark").count() == 3, "у відповіді підсвічено 3 факти")
-            card = await pg.locator(".aid-host >> .card").first.inner_text()
+            await pg.locator(".halt-host >> .sum").wait_for(timeout=15000)
+            check(await pg.locator("mark.halt-mark").count() == 3, "у відповіді підсвічено 3 факти")
+            card = await pg.locator(".halt-host >> .card").first.inner_text()
             check("Гагарін" in card and "схоже на помилку" in card, "вигадка позначена як помилка")
             await pg.screenshot(path=str(OUT / "chat.png"), full_page=True)
 
@@ -73,10 +73,10 @@ async def main():
               getSelection().removeAllRanges(); getSelection().addRange(r);
               document.getElementById('other').dispatchEvent(new MouseEvent('mouseup', {bubbles: true, composed: true}));
             }""")
-            fab = pg.locator(".aid-host >> text=Перевірити факти")
+            fab = pg.locator(".halt-host >> text=Перевірити факти")
             await fab.wait_for(timeout=3000)
             await fab.click()
-            await pg.locator(".aid-host .panel >> .sum").wait_for(timeout=15000)
+            await pg.locator(".halt-host .panel >> .sum").wait_for(timeout=15000)
             check(True, "панель для виділеного тексту показує результат")
             await pg.screenshot(path=str(OUT / "selection.png"))
 

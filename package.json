@@ -1,6 +1,6 @@
 {
-  "name": "ai-detective",
-  "version": "0.2.0",
+  "name": "halt",
+  "version": "0.2.1",
   "private": true,
   "description": "Chrome extension that fact-checks AI chat answers (hallucination detector) — built with DDD",
   "type": "module",
