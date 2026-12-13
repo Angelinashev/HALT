@@ -1,6 +1,6 @@
 # 🛑 HALT — Hallucination Tracker
 
-[![CI](https://github.com/OWNER/halt/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/halt/actions/workflows/ci.yml)
+[![CI](https://github.com/Angelinashev/HALT/actions/workflows/ci.yml/badge.svg)](https://github.com/Angelinashev/HALT/actions/workflows/ci.yml)
 ![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6)
 ![Architecture](https://img.shields.io/badge/architecture-DDD%20%2B%20Hexagonal-8B5CF6)
