@@ -1,0 +1,29 @@
+name: 🐞 Помилка
+description: Щось працює не так
+labels: [bug]
+body:
+  - type: dropdown
+    id: site
+    attributes:
+      label: Де сталося
+      options: [ChatGPT, Claude, Gemini, Виділений текст на іншому сайті, Налаштування]
+    validations: { required: true }
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Постачальник моделі
+      options: [Groq, Gemini, Ollama, Інший]
+  - type: textarea
+    id: steps
+    attributes:
+      label: Кроки відтворення
+      placeholder: "1. Відкрити… 2. Натиснути… 3. Побачити…"
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: Що очікувалось і що сталося
+  - type: input
+    id: version
+    attributes:
+      label: Версія розширення (chrome://extensions)
