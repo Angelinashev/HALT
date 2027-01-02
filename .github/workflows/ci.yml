@@ -23,7 +23,7 @@ jobs:
         run: npm run test:coverage
       - name: Збірка та пакування
         run: npm run package
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: halt-extension
           path: halt-v*.zip
@@ -44,7 +44,7 @@ jobs:
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - name: E2E у Chromium
         run: CHROME_PATH="$(python -c 'from playwright.sync_api import sync_playwright as s; p=s().start(); print(p.chromium.executable_path); p.stop()')" npm run e2e
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: e2e-screenshots
